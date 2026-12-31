@@ -6,11 +6,11 @@
       <stop offset="100%" stop-color="#131C31"/>
     </linearGradient>
     <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 60) rotate(135) scale(340 240)">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 250) rotate(-30) scale(320 200)">
-      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.20"/>
+      <stop offset="0%" stop-color="#C9A227" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accentLine" x1="64" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
@@ -29,19 +29,43 @@
   <rect width="1200" height="280" rx="16" fill="url(#glowGold)"/>
   <rect x="0.5" y="0.5" width="1199" height="279" rx="15.5" stroke="#1E293B"/>
 
-  <!-- Geometric node constellation (Lending Infra + Agentic Graph) -->
-  <g opacity="0.85">
+  <!-- Geometric node constellation (Lending Infra + Agentic Graph) with live pulses -->
+  <g opacity="0.9">
     <path d="M890 195 L965 130 L1055 155 L1120 82" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5"/>
     <path d="M965 130 L1015 65 L1120 82" stroke="#C9A227" stroke-opacity="0.45" stroke-width="1.5"/>
     <path d="M890 195 L1005 218 L1055 155 L1132 198" stroke="#60A5FA" stroke-opacity="0.30" stroke-width="1.2"/>
     <path d="M845 110 L965 130" stroke="#94A3B8" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+    <!-- Flowing signal packets along graph edges -->
+    <circle r="2.8" fill="#FBBF24">
+      <animateMotion dur="4.2s" repeatCount="indefinite" path="M890 195 L965 130 L1055 155 L1120 82"/>
+    </circle>
+    <circle r="2.4" fill="#60A5FA">
+      <animateMotion dur="3.6s" begin="1.1s" repeatCount="indefinite" path="M965 130 L1015 65 L1120 82"/>
+    </circle>
+    <circle r="2.2" fill="#38BDF8">
+      <animateMotion dur="4.8s" begin="0.5s" repeatCount="indefinite" path="M890 195 L1005 218 L1055 155 L1132 198"/>
+    </circle>
+
     <circle cx="845" cy="110" r="4" fill="#64748B"/>
     <circle cx="890" cy="195" r="5" fill="#2563EB"/>
+
+    <!-- Pulsing Gold Hub -->
     <circle cx="965" cy="130" r="7" fill="#C9A227"/>
-    <circle cx="965" cy="130" r="14" stroke="#C9A227" stroke-opacity="0.3" stroke-width="1.2"/>
+    <circle cx="965" cy="130" r="14" stroke="#C9A227" stroke-opacity="0.35" stroke-width="1.2">
+      <animate attributeName="r" values="11;20;11" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.55;0.08;0.55" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+
     <circle cx="1015" cy="65" r="4.5" fill="#60A5FA"/>
+
+    <!-- Pulsing Blue Hub -->
     <circle cx="1055" cy="155" r="6" fill="#3B82F6"/>
-    <circle cx="1055" cy="155" r="12" stroke="#3B82F6" stroke-opacity="0.25" stroke-width="1.2"/>
+    <circle cx="1055" cy="155" r="12" stroke="#3B82F6" stroke-opacity="0.30" stroke-width="1.2">
+      <animate attributeName="r" values="10;18;10" dur="2.8s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.50;0.06;0.50" dur="2.8s" begin="0.9s" repeatCount="indefinite"/>
+    </circle>
+
     <circle cx="1120" cy="82" r="5.5" fill="#FBBF24"/>
     <circle cx="1005" cy="218" r="4" fill="#38BDF8"/>
     <circle cx="1132" cy="198" r="4.5" fill="#60A5FA"/>
@@ -49,15 +73,19 @@
 
   <!-- Floating mini terminal/card glyph -->
   <g transform="translate(888, 224)">
-    <rect width="252" height="32" rx="8" fill="#0F172A" fill-opacity="0.8" stroke="#334155"/>
-    <circle cx="16" cy="16" r="3.5" fill="#C9A227"/>
+    <rect width="252" height="32" rx="8" fill="#0F172A" fill-opacity="0.85" stroke="#334155"/>
+    <circle cx="16" cy="16" r="3.5" fill="#22C55E">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
     <text x="28" y="20" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">joydeepsarkar.me · 25+ builds</text>
   </g>
 
   <!-- Role pill -->
   <g transform="translate(64, 46)">
     <rect width="348" height="28" rx="14" fill="#1E293B" stroke="#334155"/>
-    <circle cx="18" cy="14" r="4" fill="#C9A227"/>
+    <circle cx="18" cy="14" r="4" fill="#C9A227">
+      <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
     <text x="30" y="18.5" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="0.8">SENIOR DIRECTOR OF PRODUCTS · FINTECH</text>
   </g>
 
