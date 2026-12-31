@@ -45,6 +45,27 @@ query($login: String!) {
         }
       }
     }
+    recentPushed: repositories(first: 10, isFork: false, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes {
+        name
+        description
+        url
+        pushedAt
+        primaryLanguage { name }
+      }
+    }
+    recentStarred: starredRepositories(first: 6, orderBy: {field: STARRED_AT, direction: DESC}) {
+      edges {
+        starredAt
+        node {
+          nameWithOwner
+          description
+          url
+          stargazerCount
+          primaryLanguage { name }
+        }
+      }
+    }
   }
 }
 """
@@ -232,11 +253,92 @@ def render_svg(metrics: dict, dark: bool) -> str:
 """
 
 
+FALLBACK_DESCRIPTIONS = {
+    "optimizer-website": "Web companion for Vaco (Card Co-Pilot) — compare Indian credit card rewards in the browser",
+    "Redesigned-portfolio-website": "Personal portfolio, fintech case studies, and threads at joydeepsarkar.me",
+    "my-lenny-graph": "Interactive PM philosophy discovery quiz built from 295 episodes of Lenny's Podcast",
+    "lenny-mcp-server": "MCP server indexing frameworks and insights from Lenny's Podcast for Claude Code",
+    "Daily_Brief": "Automated 10 AM IST content aggregation engine synthesizing ~40 sources",
+    "personal-wiki": "File-first personal wiki builder syncing Markdown notes, Notion, and X bookmarks",
+    "Portfolio-Tracker": "Indian Thematic Market Tracker modeling 2,486 stocks across 26 themes & 175 micro-clusters",
+    "Product-Council": "Multi-persona AI Product Council with vector-search citation and source attribution",
+    "product-command-center": "Core Lending executive operating room tracking execution posture and quarter risk",
+    "x-harvester": "X/Twitter bookmarks ingestion pipeline syncing saved threads into Notion & MCP",
+    "Voice-Journal": "Mobile-first Expo voice journaling app turning spoken notes into a searchable memory log",
+}
+
+
+def update_readme_activity(readme_path: Path, user: dict, login: str) -> bool:
+    content = readme_path.read_text(encoding="utf-8")
+    start_marker = "<!-- LIVE-ACTIVITY:START -->"
+    end_marker = "<!-- LIVE-ACTIVITY:END -->"
+    if start_marker not in content or end_marker not in content:
+        return False
+
+    recent_repos = [
+        r for r in user.get("recentPushed", {}).get("nodes", [])
+        if r["name"] != login
+    ][:4]
+    recent_stars = [
+        e["node"] for e in user.get("recentStarred", {}).get("edges", [])
+    ][:4]
+
+    shipped_items = []
+    for r in recent_repos:
+        desc = (r.get("description") or FALLBACK_DESCRIPTIONS.get(r["name"]) or "Active build").strip()
+        if len(desc) > 95:
+            desc = desc[:92].rstrip() + "..."
+        lang = (r.get("primaryLanguage") or {}).get("name")
+        lang_tag = f" <code>{html.escape(lang)}</code>" if lang else ""
+        date_str = (r.get("pushedAt") or "")[:10]
+        shipped_items.append(
+            f'<li><a href="{html.escape(r["url"])}"><strong>{html.escape(r["name"])}</strong></a>{lang_tag} · <sub>{date_str}</sub><br/><sub>{html.escape(desc)}</sub></li>'
+        )
+
+    starred_items = []
+    for s in recent_stars:
+        desc = (s.get("description") or "Curated open-source pick").strip()
+        if len(desc) > 95:
+            desc = desc[:92].rstrip() + "..."
+        lang = (s.get("primaryLanguage") or {}).get("name")
+        lang_tag = f" <code>{html.escape(lang)}</code>" if lang else ""
+        stars_cnt = f"{s.get('stargazerCount', 0):,}"
+        starred_items.append(
+            f'<li><a href="{html.escape(s["url"])}"><strong>{html.escape(s["nameWithOwner"])}</strong></a>{lang_tag} · <sub>★ {stars_cnt}</sub><br/><sub>{html.escape(desc)}</sub></li>'
+        )
+
+    block = (
+        f"{start_marker}\n"
+        f"<table>\n"
+        f"  <tr>\n"
+        f'    <td width="50%" valign="top">\n'
+        f"      <h4>🚀 Recently Shipped</h4>\n"
+        f"      <ul>\n        " + "\n        ".join(shipped_items) + "\n      </ul>\n"
+        f"    </td>\n"
+        f'    <td width="50%" valign="top">\n'
+        f"      <h4>⭐ Newly Starred</h4>\n"
+        f"      <ul>\n        " + "\n        ".join(starred_items) + "\n      </ul>\n"
+        f"    </td>\n"
+        f"  </tr>\n"
+        f"</table>\n"
+        f"{end_marker}"
+    )
+
+    before = content.split(start_marker, 1)[0]
+    after = content.split(end_marker, 1)[1]
+    updated = before + block + after
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--login", default="joydeep-pm")
     parser.add_argument("--input", help="Optional local JSON file from GitHub GraphQL")
     parser.add_argument("--out-dir", default="assets")
+    parser.add_argument("--readme", help="Optional README.md path to update live activity markers")
     args = parser.parse_args()
 
     if args.input:
@@ -284,6 +386,11 @@ def main() -> None:
     (out_dir / "stats-light.svg").write_text(render_svg(metrics, dark=False), encoding="utf-8")
     print(f"Generated stats SVGs in {out_dir}: {metrics['total_contributions']} contributions, {len(sorted_langs)} languages")
 
+    if args.readme:
+        changed = update_readme_activity(Path(args.readme), user, args.login)
+        print(f"Updated README live activity ({args.readme}): changed={changed}")
+
 
 if __name__ == "__main__":
     main()
+
