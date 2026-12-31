@@ -15,11 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate dark & light stats SVGs
+      - name: Generate dark & light stats SVGs and live ticker
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-        run: python3 scripts/generate_stats.py --login "${{ github.repository_owner }}" --out-dir assets
+        run: python3 scripts/generate_stats.py --login "${{ github.repository_owner }}" --out-dir assets --readme README.md
 
       - name: Generate GitHub contribution snake
         uses: Platane/snk@v3
@@ -29,14 +29,14 @@ jobs:
             assets/github-contribution-grid-snake.svg
             assets/github-contribution-grid-snake-dark.svg?palette=github-dark
 
-      - name: Commit updated assets
+      - name: Commit updated assets and README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/ README.md
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: refresh profile stats and contribution snake"
+            git commit -m "chore: refresh profile stats, live ticker, and contribution snake"
             git push
           fi
