@@ -13,10 +13,10 @@
   <text x="560" y="48" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Updated 2026-12-31</text>
 
   <!-- 4 Stat KPIs -->
-  <text x="44" y="92" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">984</text>
+  <text x="44" y="92" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">977</text>
   <text x="44" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Total Contributions</text>
 
-  <text x="184" y="92" fill="#2563EB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">409</text>
+  <text x="184" y="92" fill="#2563EB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">406</text>
   <text x="184" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Public Commits</text>
 
   <text x="324" y="92" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">23d</text>
@@ -27,7 +27,7 @@
 
   <!-- Secondary row -->
   <text x="44" y="148" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
-    Current streak: 11d  ·  PRs: 30  ·  Starred repos: 74
+    Current streak: 11d  ·  PRs: 26  ·  Starred repos: 74
   </text>
 
   <!-- 52-week contribution sparkline -->
