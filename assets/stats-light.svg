@@ -1,0 +1,47 @@
+<svg width="1200" height="250" viewBox="0 0 1200 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="langBarClip">
+      <rect x="640" y="78" width="516" height="12" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="250" rx="14" fill="#FAF9F6"/>
+
+  <!-- Left Panel: Engineering Pulse -->
+  <rect x="16" y="16" width="572" height="218" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="48" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Engineering Pulse (12M)</text>
+  <text x="560" y="48" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Updated 2026-12-31</text>
+
+  <!-- 4 Stat KPIs -->
+  <text x="44" y="92" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">975</text>
+  <text x="44" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Total Contributions</text>
+
+  <text x="184" y="92" fill="#2563EB" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">405</text>
+  <text x="184" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Public Commits</text>
+
+  <text x="324" y="92" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">23d</text>
+  <text x="324" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Longest Streak</text>
+
+  <text x="454" y="92" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="28" font-weight="800">26</text>
+  <text x="454" y="112" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12">Original Repos</text>
+
+  <!-- Secondary row -->
+  <text x="44" y="148" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">
+    Current streak: 11d  ·  PRs: 25  ·  Starred repos: 74
+  </text>
+
+  <!-- 52-week contribution sparkline -->
+  <rect x="44.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="53.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="63.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="73.4" y="200" width="7.2" height="16" rx="2" fill="#3B82F6"/><rect x="83.2" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="93.0" y="204" width="7.2" height="12" rx="2" fill="#93C5FD"/><rect x="102.8" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="112.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="122.4" y="199" width="7.2" height="17" rx="2" fill="#3B82F6"/><rect x="132.2" y="210" width="7.2" height="6" rx="2" fill="#93C5FD"/><rect x="142.0" y="209" width="7.2" height="7" rx="2" fill="#93C5FD"/><rect x="151.8" y="207" width="7.2" height="9" rx="2" fill="#93C5FD"/><rect x="161.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="171.4" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="181.2" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="191.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="200.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="210.6" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="220.4" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="230.2" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="240.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="249.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="259.6" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="269.4" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="279.2" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="289.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="298.8" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="308.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="318.4" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="328.2" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="338.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="347.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="357.6" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="367.4" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="377.2" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="387.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="396.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="406.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="416.4" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="426.2" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="436.0" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="445.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="455.6" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="465.4" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="475.2" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="485.0" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="494.8" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="504.6" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="514.4" y="213" width="7.2" height="3" rx="2" fill="#E2E8F0"/><rect x="524.2" y="211" width="7.2" height="5" rx="2" fill="#93C5FD"/><rect x="534.0" y="210" width="7.2" height="6" rx="2" fill="#93C5FD"/><rect x="543.8" y="176" width="7.2" height="40" rx="2" fill="#D97706"/>
+
+  <!-- Right Panel: Language DNA -->
+  <rect x="612" y="16" width="572" height="218" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="640" y="48" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="700">Language DNA (Original Repos)</text>
+  <text x="1156" y="48" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">By codebase size</text>
+
+  <rect x="640" y="78" width="516" height="12" rx="6" fill="#E2E8F0"/>
+  <g clip-path="url(#langBarClip)">
+    <rect x="640.00" y="78" width="342.47" height="12" fill="#3178c6"/><rect x="982.47" y="78" width="61.24" height="12" fill="#f1e05a"/><rect x="1043.70" y="78" width="60.87" height="12" fill="#3572A5"/><rect x="1104.57" y="78" width="41.94" height="12" fill="#e34c26"/><rect x="1146.51" y="78" width="7.34" height="12" fill="#663399"/><rect x="1153.85" y="78" width="2.15" height="12" fill="#89e051"/>
+  </g>
+
+  <circle cx="646" cy="114" r="5" fill="#3178c6"/><text x="660" y="118" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">TypeScript</text><text x="875" y="118" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">66.4%</text><circle cx="911" cy="114" r="5" fill="#f1e05a"/><text x="925" y="118" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">JavaScript</text><text x="1140" y="118" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">11.9%</text><circle cx="646" cy="148" r="5" fill="#3572A5"/><text x="660" y="152" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Python</text><text x="875" y="152" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">11.8%</text><circle cx="911" cy="148" r="5" fill="#e34c26"/><text x="925" y="152" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">HTML</text><text x="1140" y="152" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">8.1%</text><circle cx="646" cy="182" r="5" fill="#663399"/><text x="660" y="186" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">CSS</text><text x="875" y="186" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">1.4%</text><circle cx="911" cy="182" r="5" fill="#89e051"/><text x="925" y="186" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600">Shell</text><text x="1140" y="186" text-anchor="end" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5">0.4%</text>
+</svg>
