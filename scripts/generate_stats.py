@@ -45,6 +45,23 @@ query($login: String!) {
         }
       }
     }
+    recentPushed: repositories(first: 10, isFork: false, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: PUSHED_AT, direction: DESC}) {
+      nodes {
+        name
+        url
+        pushedAt
+        primaryLanguage { name }
+      }
+    }
+    recentStarred: starredRepositories(first: 3, orderBy: {field: STARRED_AT, direction: DESC}) {
+      edges {
+        node {
+          nameWithOwner
+          url
+          stargazerCount
+        }
+      }
+    }
   }
 }
 """
@@ -232,11 +249,57 @@ def render_svg(metrics: dict, dark: bool) -> str:
 """
 
 
+CLONED_REPOS = {"my-lenny-graph", "joyos", "skills"}
+
+
+def update_readme_activity(readme_path: Path, user: dict, login: str) -> bool:
+    content = readme_path.read_text(encoding="utf-8")
+    start_marker = "<!-- LIVE-ACTIVITY:START -->"
+    end_marker = "<!-- LIVE-ACTIVITY:END -->"
+    if start_marker not in content or end_marker not in content:
+        return False
+
+    excluded = CLONED_REPOS | {login}
+    recent_repos = [
+        r for r in user.get("recentPushed", {}).get("nodes", [])
+        if r["name"] not in excluded
+    ]
+    recent_stars = [
+        e["node"] for e in user.get("recentStarred", {}).get("edges", [])
+    ]
+
+    parts = []
+    if recent_repos:
+        r = recent_repos[0]
+        lang = (r.get("primaryLanguage") or {}).get("name")
+        date_str = (r.get("pushedAt") or "")[:10]
+        meta = " · ".join(x for x in [lang, date_str] if x)
+        meta_str = f" ({meta})" if meta else ""
+        parts.append(f"**Latest original build:** [`{r['name']}`]({r['url']}){meta_str}")
+
+    if recent_stars:
+        s = recent_stars[0]
+        parts.append(f"**Latest star:** [`{s['nameWithOwner']}`]({s['url']}) (★ {s.get('stargazerCount', 0):,})")
+
+    if not parts:
+        return False
+
+    block = f"{start_marker}\n> ⚡ " + " · ".join(parts) + f"\n{end_marker}"
+    before = content.split(start_marker, 1)[0]
+    after = content.split(end_marker, 1)[1]
+    updated = before + block + after
+    if updated != content:
+        readme_path.write_text(updated, encoding="utf-8")
+        return True
+    return False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--login", default="joydeep-pm")
     parser.add_argument("--input", help="Optional local JSON file from GitHub GraphQL")
     parser.add_argument("--out-dir", default="assets")
+    parser.add_argument("--readme", help="Optional README.md path to update live activity markers")
     args = parser.parse_args()
 
     if args.input:
@@ -255,7 +318,8 @@ def main() -> None:
     current_streak, longest_streak = compute_streaks(weeks)
 
     lang_totals: dict[str, dict] = {}
-    for repo in user["repositories"]["nodes"]:
+    original_repos = [r for r in user["repositories"]["nodes"] if r["name"] not in CLONED_REPOS]
+    for repo in original_repos:
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]
             color = edge["node"]["color"] or "#64748B"
@@ -269,7 +333,7 @@ def main() -> None:
         "total_contributions": cal["totalContributions"],
         "commits": contrib["totalCommitContributions"],
         "prs": contrib["totalPullRequestContributions"],
-        "own_repos": user["repositories"]["totalCount"],
+        "own_repos": len(original_repos),
         "starred": user.get("starredRepositories", {}).get("totalCount", 74),
         "current_streak": current_streak,
         "longest_streak": longest_streak,
@@ -284,6 +348,11 @@ def main() -> None:
     (out_dir / "stats-light.svg").write_text(render_svg(metrics, dark=False), encoding="utf-8")
     print(f"Generated stats SVGs in {out_dir}: {metrics['total_contributions']} contributions, {len(sorted_langs)} languages")
 
+    if args.readme:
+        changed = update_readme_activity(Path(args.readme), user, args.login)
+        print(f"Updated README live activity ({args.readme}): changed={changed}")
+
 
 if __name__ == "__main__":
     main()
+
